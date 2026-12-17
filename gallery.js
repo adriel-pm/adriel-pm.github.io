@@ -107,40 +107,92 @@ viewer.onclose=()=>{setZoom(false);galleries.forEach(refresh=>refresh())};
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
 
 const sparkle=document.querySelector('.spark');
-let last;
-const stars=new Set();
+const comet=document.createElement('canvas');
+comet.className='comet';
+comet.setAttribute('aria-hidden','true');
+const pen=comet.getContext('2d');
+let path=[],glints=[],frame=0,travel=0;
+function sizeComet(){
+  const scale=Math.min(devicePixelRatio,2);
+  comet.width=innerWidth*scale;
+  comet.height=innerHeight*scale;
+  pen.scale(scale,scale);
+  pen.lineCap='round';
+}
+function paint(){
+  const now=performance.now();
+  pen.clearRect(0,0,innerWidth,innerHeight);
+  path=path.filter(p=>now-p.t<310);
+  glints=glints.filter(p=>now-p.t<420);
+  const head=path.at(-1);
+  if(head){
+    let distance=0;
+    for(let i=path.length-1;i>0;i--){
+      const a=path[i],b=path[i-1];
+      distance+=Math.hypot(a.x-b.x,a.y-b.y);
+      const strength=(1-distance/185)*(1-(now-a.t)/310);
+      if(distance>=185)break;
+      pen.beginPath();
+      pen.moveTo(a.x,a.y);
+      pen.lineTo(b.x,b.y);
+      pen.lineWidth=5*strength;
+      pen.strokeStyle='rgba(135,80,255,'+strength*.72+')';
+      pen.stroke();
+    }
+    const {x,y,t}=head;
+    pen.globalAlpha=1-(now-t)/310;
+    const glow=pen.createRadialGradient(x,y,0,x,y,14);
+    glow.addColorStop(0,'white');
+    glow.addColorStop(.15,'#fffaff');
+    glow.addColorStop(.34,'#b682ff');
+    glow.addColorStop(1,'#803aff00');
+    pen.fillStyle=glow;
+    pen.fillRect(x-14,y-14,28,28);
+  }
+  for(const {x,y,t} of glints){
+    const life=1-(now-t)/420;
+    pen.globalAlpha=life;
+    pen.fillStyle='#9856ff';
+    pen.font=(8+life*8)+'px serif';
+    pen.fillText('✦',x-5,y+12*(1-life));
+  }
+  pen.globalAlpha=1;
+  frame=path.length||glints.length?requestAnimationFrame(paint):0;
+}
 function trail(e){
   if(e.pointerType==='touch'||viewer.open)return;
-  const x=e.clientX,y=e.clientY,t=e.timeStamp;
-  if(!last||t-last.t>160){last={x,y,t};return}
-  const dx=x-last.x,dy=y-last.y,d=Math.hypot(dx,dy);
-  if(d<9||t-last.t<12)return;
-  const speed=Math.min(3,d/(t-last.t));
-  const count=Math.min(9,Math.ceil(d/26+speed*.95));
-  for(let i=0;i<count&&stars.size<105;i++){
-    const star=document.createElement('span');
-    star.className='dust';
-    star.setAttribute('aria-hidden','true');
-    star.textContent='✦';
-    const f=(i+Math.random())/count;
-    Object.assign(star.style,{top:last.y+dy*f+'px',left:last.x+dx*f+'px',
-      fontSize:17+Math.random()*14+speed*4+'px',color:['#8138ff','#ffac00','#ff38ac','#00b8ff'][Math.floor(Math.random()*4)]});
-    stars.add(star);
-    document.body.append(star);
-    const drift=(Math.random()-.5)*(26+speed*32);
-    star.animate([{transform:'translate(-50%,-50%) scale(.55)'},{transform:'translate(-50%,-50%) scale(1)',offset:.18},
-      {transform:'translate('+drift+'px,34px) scale(.05) rotate(160deg)',opacity:0}],{duration:570+Math.random()*260}).onfinish=()=>{stars.delete(star);star.remove()};
-  }
-  last={x,y,t};
+  const x=e.clientX,y=e.clientY,t=performance.now();
+  const last=path.at(-1);
+  if(last&&t-last.t<90){
+    const d=Math.hypot(x-last.x,y-last.y);
+    const steps=Math.min(60,Math.ceil(d/5));
+    for(let i=1;i<steps;i++){
+      const f=i/steps;
+      path.push({x:last.x+(x-last.x)*f,y:last.y+(y-last.y)*f,t:last.t+(t-last.t)*f});
+    }
+    travel+=d;
+    if(travel>85&&t-(glints.at(-1)?.t??-Infinity)>95){
+      glints.push({x,y:y+Math.random()*14-7,t});
+      travel=0;
+    }
+  }else path=[];
+  path.push({x,y,t});
+  if(!frame)frame=requestAnimationFrame(paint);
 }
 function setSparkles(enabled){
   sparkle.setAttribute('aria-pressed',enabled);
-  last=null;
-  if(enabled)document.addEventListener('pointermove',trail);
-  else{
+  if(enabled){
+    document.body.append(comet);
+    sizeComet();
+    window.addEventListener('resize',sizeComet);
+    document.addEventListener('pointermove',trail);
+  }else{
     document.removeEventListener('pointermove',trail);
-    stars.forEach(star=>star.remove());
-    stars.clear();
+    window.removeEventListener('resize',sizeComet);
+    cancelAnimationFrame(frame);
+    frame=travel=0;
+    path=[];glints=[];
+    comet.remove();
   }
 }
 sparkle.onclick=()=>setSparkles(sparkle.getAttribute('aria-pressed')==='false');
