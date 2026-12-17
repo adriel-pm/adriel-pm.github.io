@@ -3,33 +3,31 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const hero=document.querySelector('.gallery');
 const galleries=[];
 const extras=[
- ['station.png','AI illustration','A sign reads “Salida” (Exit). A traveler pulls a red suitcase toward a blue train.'],
+ null,
  ['agreement.png','Model agreement','Prediction agreement across training sets for three anomaly detectors'],
  ['class.png','Exam room','The CyberQuest classroom at sunset'],
  ['cart.jpg','Cart preview','Sample order with item price, tax and delivery fee'],
- ['crouse.jpg','Crouse College','Historic image of Crouse College at Syracuse University'],
+ ['crouse-sunset.jpg','Crouse College','Crouse College rises above trees under a cloudy evening sky at Syracuse University'],
  ['college.jpg','Campus exterior','Brick campus buildings at Collin College']
 ];
-const labels=['Manga translation','Transfer test','Title screen','Restaurant picker','Hall of Languages','Spring Creek'];
+const labels=['Café translation mockup','Transfer test','Title screen','Restaurant picker','Hall of Languages','Spring Creek'];
 const pairs=[...document.querySelectorAll('article,.schools>div')].map((card,i)=>{
   const name=card.querySelector('h3').textContent;
   const first=card.firstElementChild;
-  const [file,label,alt]=extras[i];
-  const second='<img loading="lazy" src="media/'+file+'" alt="'+alt+'">'+(i===0?
-    '<span class="example"><span><b>Translate text</b>Salida → Exit</span><span><b>Describe scene</b>A traveler pulls a red suitcase toward a train.</span></span>':'');
-  const items=[
-    {name,label:labels[i],html:i<4?first.innerHTML:first.outerHTML},
-    {name,label,html:second}
-  ];
+  const items=[{name,label:labels[i],html:i<4?first.innerHTML:first.outerHTML}];
+  if(extras[i]){
+    const [file,label,alt]=extras[i];
+    items.push({name,label,html:'<img loading="lazy" src="media/'+file+'" alt="'+alt+'">'});
+  }
   const box=hero.cloneNode(true);
   box.className='reel';
   box.setAttribute('aria-label',name+' slideshow');
   first.replaceWith(box);
-  carousel(box,items,6500+i*370);
+  carousel(box,items,5300+i*250);
   return items;
 });
 const work=pairs.slice(0,4);
-carousel(hero,[...work.map(pair=>pair[0]),...work.map(pair=>pair[1])],5500);
+carousel(hero,[...work.map(pair=>pair[0]),...work.flatMap(pair=>pair.slice(1))],4500);
 
 function carousel(box,items,delay){
   const slides=box.querySelector('.slides');
@@ -51,6 +49,11 @@ function carousel(box,items,delay){
     slides.append(button);
     return button;
   });
+  if(items.length===1){
+    box.setAttribute('aria-label',items[0].name+' preview');
+    box.querySelector('.controls').remove();
+    return;
+  }
   function schedule(){
     clearTimeout(timer);
     if(visible&&playing&&!document.hidden&&!viewer.open&&!slides.matches(':hover,:focus-within')){
@@ -61,7 +64,7 @@ function carousel(box,items,delay){
     index=(n+items.length)%items.length;
     buttons.forEach((button,i)=>button.inert=i!==index);
     const item=items[index];
-    title.textContent=box===hero?item.name+(item.label==='AI illustration'?' · AI illustration':''):item.label;
+    title.textContent=box===hero?item.name:item.label;
     box.querySelector('.counter').textContent=(index+1)+' / '+items.length;
     schedule();
   }

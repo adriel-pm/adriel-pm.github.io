@@ -135,7 +135,7 @@ dialog figure{overflow:auto}
 figure.large img:first-child{width:200%;max-width:none}
 figure.large .titleArt{width:200%}
 body:has(dialog[open]){overflow:hidden}
-.preview img[src$="manga.png"]{transform:translateY(-.8%)}
+.preview img[src$="cafe.jpg"]{height:100%;object-fit:contain;background:white}.reel .slides:has(.preview:only-child),.reel .preview:only-child{aspect-ratio:3/2}.preview:has(img[src$="cafe.jpg"]):after{top:4px;bottom:auto}
 @media(min-width:1550px){.gallery{top:46%}}
 .dust{text-shadow:0 0 2px white,0 0 6px currentColor,0 0 13px currentColor}
 .reel{background:var(--ink);color:white;container-type:inline-size}
@@ -143,17 +143,17 @@ article .reel{margin:-30px -30px 24px}
 article .reel .preview{margin:0;width:100%}
 .schools .reel{border-radius:15px;overflow:hidden;margin-bottom:20px}
 .schools .reel img{margin:0;border-radius:0;height:100%;aspect-ratio:auto}
-.schools img[src$="crouse.jpg"]{object-position:50% 32%}
+.schools img[src$="crouse-sunset.jpg"]{object-position:50% 95%}
 .slides .preview{transition:transform .65s ease,opacity .5s}
 .slides [inert]{transform:translateX(100%)}
 .slides [inert]:has(~ .preview:not([inert])){transform:translateX(-100%)}
 .reel .controls{padding:5px 12px}
 .reel .counter{display:block}
-.example{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;text-align:left;color:white;background:linear-gradient(transparent,#100e25f5 36%);padding:9% 0 3%;font-size:clamp(12px,1.2vw,17px);line-height:1.25}
-.example span{padding:0 8%}
-.example b{display:block;margin-bottom:6px;color:#ffdf94;font-size:inherit}
-.preview:has(.example):after{top:8px;bottom:auto}
-figure.large .example{display:none}
+
+
+
+
+
 .honors,.quiz{background:#f0ebfc;border-radius:16px;padding:24px}
 .honors p{margin:8px 0}
 .honors ul{padding:0;margin:0}
@@ -167,5 +167,5 @@ time{color:#5931a6;white-space:nowrap}
 .quiz button:disabled{color:#655e70;cursor:default}
 .quiz button.correct{background:#096859;color:white}
 @container(max-width:385px){.reel .counter{display:none}.reel .controls{padding:4px 8px}.reel .controls strong{font-size:13px}}
-@media(max-width:700px){article .reel{margin:-20px -20px 20px}.example{font-size:11px}.honors{padding:16px}.honors li{font-size:14px}}
+@media(max-width:700px){article .reel{margin:-20px -20px 20px}.honors{padding:16px}.honors li{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.slides .preview{transition:none}}
