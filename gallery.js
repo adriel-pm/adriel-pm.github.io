@@ -6,8 +6,7 @@ const extras=[
  [],
  [['agreement.png','Model agreement','Prediction agreement across training sets for three anomaly detectors'],
   ['measurements.png','Dataset comparison','The two IoT datasets measure packet counts differently, making direct comparisons unreliable']],
- [['class.png','Exam room','The CyberQuest classroom at sunset'],
-  ['train.jpg','Train ride','Empty seats beside the windows of a warmly lit train in CyberQuest']],
+ [['class.png','Exam room','The CyberQuest classroom at sunset']],
  [['cart.jpg','Cart preview','Sample order with item price, tax and delivery fee'],
   ['tracking.jpg','Delivery tracking','Sample Syracuse Eats order showing the driver en route and a virtual receipt']],
  [['crouse-sunset.jpg','Crouse College','Crouse College rises above trees under a cloudy evening sky at Syracuse University'],
@@ -31,7 +30,7 @@ const pairs=[...document.querySelectorAll('article,.schools>div')].map((card,i)=
   return items;
 });
 const work=pairs.slice(0,4);
-carousel(hero,[...work.map(pair=>pair[0]),...[1,2].flatMap(i=>work.slice(1).map(pair=>pair[i]))],4500);
+carousel(hero,[...work.map(pair=>pair[0]),...[1,2].flatMap(i=>work.flatMap(pair=>pair.slice(i,i+1)))],4500);
 
 function carousel(box,items,delay){
   const slides=box.querySelector('.slides');
