@@ -3,20 +3,24 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const hero=document.querySelector('.gallery');
 const galleries=[];
 const extras=[
- null,
- ['agreement.png','Model agreement','Prediction agreement across training sets for three anomaly detectors'],
- ['class.png','Exam room','The CyberQuest classroom at sunset'],
- ['cart.jpg','Cart preview','Sample order with item price, tax and delivery fee'],
- ['crouse-sunset.jpg','Crouse College','Crouse College rises above trees under a cloudy evening sky at Syracuse University'],
- ['college.jpg','Campus exterior','Brick campus buildings at Collin College']
+ [],
+ [['agreement.png','Model agreement','Prediction agreement across training sets for three anomaly detectors'],
+  ['measurements.png','Dataset comparison','The two IoT datasets measure packet counts differently, making direct comparisons unreliable']],
+ [['class.png','Exam room','The CyberQuest classroom at sunset'],
+  ['train.jpg','Train ride','Empty seats beside the windows of a warmly lit train in CyberQuest']],
+ [['cart.jpg','Cart preview','Sample order with item price, tax and delivery fee'],
+  ['tracking.jpg','Delivery tracking','Sample Syracuse Eats order showing the driver en route and a virtual receipt']],
+ [['crouse-sunset.jpg','Crouse College','Crouse College rises above trees under a cloudy evening sky at Syracuse University'],
+  ['link.jpg','Link Hall','Sunlight on Link Hall behind trees at Syracuse University']],
+ [['college.jpg','Campus exterior','Brick campus buildings at Collin College'],
+  ['fountain.jpg','Campus fountain','A fountain in front of a glass entrance at Collin College']],
 ];
-const labels=['Café translation mockup','Transfer test','Title screen','Restaurant picker','Hall of Languages','Spring Creek'];
+const labels=['Manga translation','Transfer test','Title screen','Restaurant picker','Hall of Languages','Spring Creek'];
 const pairs=[...document.querySelectorAll('article,.schools>div')].map((card,i)=>{
   const name=card.querySelector('h3').textContent;
   const first=card.firstElementChild;
   const items=[{name,label:labels[i],html:i<4?first.innerHTML:first.outerHTML}];
-  if(extras[i]){
-    const [file,label,alt]=extras[i];
+  for(const [file,label,alt] of extras[i]){
     items.push({name,label,html:'<img loading="lazy" src="media/'+file+'" alt="'+alt+'">'});
   }
   const box=hero.cloneNode(true);
@@ -27,7 +31,7 @@ const pairs=[...document.querySelectorAll('article,.schools>div')].map((card,i)=
   return items;
 });
 const work=pairs.slice(0,4);
-carousel(hero,[...work.map(pair=>pair[0]),...work.flatMap(pair=>pair.slice(1))],4500);
+carousel(hero,[...work.map(pair=>pair[0]),...[1,2].flatMap(i=>work.slice(1).map(pair=>pair[i]))],4500);
 
 function carousel(box,items,delay){
   const slides=box.querySelector('.slides');

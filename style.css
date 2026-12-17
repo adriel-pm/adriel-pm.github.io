@@ -135,7 +135,7 @@ dialog figure{overflow:auto}
 figure.large img:first-child{width:200%;max-width:none}
 figure.large .titleArt{width:200%}
 body:has(dialog[open]){overflow:hidden}
-.preview img[src$="cafe.jpg"]{height:100%;object-fit:contain;background:white}.reel .slides:has(.preview:only-child),.reel .preview:only-child{aspect-ratio:3/2}.preview:has(img[src$="cafe.jpg"]):after{top:4px;bottom:auto}
+
 @media(min-width:1550px){.gallery{top:46%}}
 .dust{text-shadow:0 0 2px white,0 0 6px currentColor,0 0 13px currentColor}
 .reel{background:var(--ink);color:white;container-type:inline-size}
