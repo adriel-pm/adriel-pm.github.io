@@ -7,7 +7,7 @@
 <link rel="icon" href="sprite.svg">
 <link rel="stylesheet" href="style.css">
 <header><nav><a class="brand" href="#"><img src="sprite.svg" width="36" alt="">Adriel Pacheco</a>
-<a href="#projects">Projects</a><a href="#research">Research</a><a href="#about">About</a><a class="contact" href="#contact">Contact ↗</a></nav></header>
+<a href="#projects">Projects</a><a href="#research">Research</a><a href="#about">About</a><a class="contact" href="#contact">Contact ↗</a><button class="spark" aria-pressed="false" aria-label="Sparkle cursor trail" title="Toggle sparkle trail"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3Q11 12 19 13Q11 14 10 23Q9 14 1 13Q9 12 10 3M19 0Q19 5 24 5Q19 6 19 11Q18 6 14 5Q18 5 19 0"/></svg></button></nav></header>
 <main>
 <div class="hero">
 <canvas aria-hidden="true"></canvas>
@@ -15,7 +15,12 @@
 <div class="status"><i></i> Open to opportunities</div>
 <h1>Adriel Pacheco<span>.</span></h1>
 <p>I’m a computer science senior at <strong>Syracuse University</strong>. I build accessible software and study how well machine learning detects attacks on IoT devices.</p>
-<div class="actions"><a class="primary" href="#projects">Explore work <b>↓</b></a><a href="#about"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2H14L19 7V22H5Z M14 2V8H19 M8 12H16 M8 16H14"/></svg>Education ↓</a></div>
+<div class="actions"><a class="primary" href="#projects">Explore work <b>↓</b></a><a href="#education"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2H14L19 7V22H5Z M14 2V8H19 M8 12H16 M8 16H14"/></svg>Education ↓</a></div>
+</div>
+<div class="gallery" role="region" aria-label="Project slideshow">
+<div class="slides"></div>
+<div class="controls"><span class="counter"></span><strong></strong>
+<button aria-label="Previous project">‹</button><button class="play"></button><button aria-label="Next project">›</button></div>
 </div>
 <div class="scene"><button aria-label="Previous landscape">‹</button><output aria-live="polite">Sunset</output><button aria-label="Next landscape">›</button></div>
 </div></div>
@@ -23,7 +28,7 @@
 <div class="heading"><h2>Selected work<span>.</span></h2>
 <div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Software</button><button aria-pressed="false">Research</button><button aria-pressed="false">Games</button></div></div>
 <div class="grid">
-<article class="card" data-tags="Software"><div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="26" height="21" rx="3"/><circle cx="21" cy="11" r="2"/><path d="m3 22 8-8 6 6 4-3 7 6"/></svg></div>
+<article class="card" data-tags="Software"><button class="preview" aria-label="Enlarge image: ImgTranslate comparing English and Spanish manga panels"><img src="media/manga.png" alt="ImgTranslate comparing English and Spanish manga panels"></button><div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="26" height="21" rx="3"/><circle cx="21" cy="11" r="2"/><path d="m3 22 8-8 6 6 4-3 7 6"/></svg></div>
           <p class="meta">SPRING – FALL 2026 · PROJECT LEAD · CIS 453/454</p>
           <h3>ImgTranslate</h3>
           <p>Web app that pulls text from a photo, translates it, describes the scene, and reads everything aloud. Blind and low-vision users are the main audience.</p>
@@ -43,7 +48,7 @@
             <a href="https://github.com/adriel-pm/Team01_ImgTranslate" target="_blank" rel="noopener">View source ↗</a>
           </div>
         </article>
-<article class="card" data-tags="Research"><div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M15 2 27 7V14Q26 24 15 29Q4 24 3 14V7Z M9 15h3l2-5 3 10 2-5h3"/></svg></div>
+<article class="card" data-tags="Research"><button class="preview" aria-label="Enlarge image: Cross-environment tests show a 100% false positive rate in both directions"><img src="media/iot.png" alt="Cross-environment tests show a 100% false positive rate in both directions"></button><div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M15 2 27 7V14Q26 24 15 29Q4 24 3 14V7Z M9 15h3l2-5 3 10 2-5h3"/></svg></div>
           <p class="meta">FALL 2026 · SECURITY RESEARCH · CIS 400</p>
           <h3>IoT attack detection</h3>
           <p>Tested whether ML models trained to detect IoT network attacks on one dataset still work on an independently collected one.</p>
@@ -60,7 +65,7 @@
           <div class="tags"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>IoT-23</span><span>CICIoT2023</span></div>
           <div class="links"><a href="https://github.com/adriel-pm/IOTcis400Proj" target="_blank" rel="noopener">View source ↗</a></div>
         </article>
-<article class="card" data-tags="Games"><div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 7H21Q26 7 28 22Q28 28 21 21H9Q2 28 2 22Q4 7 9 7Z M7 14h6 M10 11v6 M20 15h2 M23 12h2"/></svg></div>
+<article class="card" data-tags="Games"><button class="preview" aria-label="Enlarge image: CyberQuest title over a nighttime scene from the game"><img src="media/cyber.jpg" alt="CyberQuest title over a nighttime scene from the game"><img src="media/menu.png" alt="" class="titleArt"></button><div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 7H21Q26 7 28 22Q28 28 21 21H9Q2 28 2 22Q4 7 9 7Z M7 14h6 M10 11v6 M20 15h2 M23 12h2"/></svg></div>
           <p class="meta">FALL 2026 · LEAD PROGRAMMER · CIS 484</p>
           <h3>CyberQuest</h3>
           <p>Story-driven visual novel that teaches cybersecurity basics (the CIA triad, risk management, phishing) through an exam and a branching phishing case.</p>
@@ -76,7 +81,7 @@
           <div class="tags"><span>Ren'Py</span><span>Python</span><span>Game design</span></div>
           <div class="links"><a href="https://github.com/adriel-pm/CyberQuest-Plus" target="_blank" rel="noopener">View source ↗</a></div>
         </article>
-<article class="card" data-tags="Software"><div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3v10h8V3M9 3v24M24 27V3Q16 9 18 18H24"/></svg></div>
+<article class="card" data-tags="Software"><button class="preview" aria-label="Enlarge image: Syracuse Eats restaurant picker with three dining options"><img src="media/eats.jpg" alt="Syracuse Eats restaurant picker with three dining options"></button><div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3v10h8V3M9 3v24M24 27V3Q16 9 18 18H24"/></svg></div>
           <p class="meta">SPRING 2026 · CIS 453</p>
           <h3>Syracuse Eats</h3>
           <p>Multi-role food delivery app with separate customer, driver, and kitchen portals covering the full order lifecycle.</p>
@@ -103,9 +108,15 @@
 <section id="about"><h2>About me<span>.</span></h2>
 <p>I transferred from Collin College in Plano, Texas, to Syracuse University. I’m looking for software engineering roles and master’s programs where I can study how systems behave when the people or environments using them change.</p>
 <p>On ImgTranslate, that meant thinking through how someone could correct a translation using only a keyboard. On my research team, it meant checking what a model had actually learned.</p>
-<div class="study"><div><h3>Syracuse University</h3>B.S. Computer Science · Expected May 2027<br>GPA 3.60 · Dean’s List, Fall 2025 & Spring 2026</div><div><h3>Collin College</h3>Transfer coursework · GPA 3.56<br>President’s List, Fall 2024</div></div>
+<h2 id="education">Education<span>.</span></h2>
+<div class="study schools"><div><img loading="lazy" src="media/syracuse.jpg" alt="The Hall of Languages at Syracuse University in winter"><h3>Syracuse University</h3>B.S. Computer Science · Expected May 2027<br>GPA 3.60 · Dean’s List, Fall 2025 & Spring 2026</div><div><img loading="lazy" src="media/collin.jpg" alt="Spring Creek entrance at Collin College in Plano"><h3>Collin College</h3>Transfer coursework · GPA 3.56<br>President’s List, Fall 2024</div></div>
 <p>Native Spanish speaker · Fluent in English</p></section>
-</main>
+<details class="credits"><summary>Campus photo credits</summary>
+<a href="https://commons.wikimedia.org/wiki/File:Syracuse_University_HallofLanguages.jpg">Hall of Languages by John Marino</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a><br>
+<a href="https://commons.wikimedia.org/wiki/File:CollinCollegeSC1.jpg">Spring Creek by Oldag07</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+</details></main>
+<dialog aria-label="Project image"><div><strong></strong><button class="zoom" aria-label="Zoom in">+</button><button aria-label="Close image">×</button></div><figure></figure></dialog>
 <footer id="contact"><section><h2>Let’s talk<span>.</span></h2><a href="mailto:isay06@icloud.com">isay06@icloud.com ↗</a> <a href="https://github.com/adriel-pm">GitHub ↗</a> <a href="#">Back to top ↑</a></section></footer>
 <script src="scene.js"></script>
+<script src="gallery.js"></script>
 </html>

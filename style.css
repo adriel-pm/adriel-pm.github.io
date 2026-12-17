@@ -79,3 +79,61 @@ h1{letter-spacing:-.025em;word-spacing:.04em}
 h2,article h3{letter-spacing:-.023em}
 @media(min-width:701px){.hero:before{background:linear-gradient(90deg,#fffaf2 1%,#fffaf2f2 27%,#fffaf2cc 43%,transparent 69%)}}
 @media(min-width:701px) and (max-width:900px){.hero:before{background:linear-gradient(90deg,#fffaf2 1%,#fffaf2df 52%,transparent 75%)}}
+
+/* Project viewer */
+.spark{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#f0e9ff;color:var(--violet);border:1px solid #dacafc;margin-left:-18px}
+.spark:hover,.spark[aria-pressed=true]{color:white;background:var(--violet)}
+.dust{position:fixed;pointer-events:none;z-index:50;line-height:1}
+.gallery{position:absolute;top:48%;transform:translateY(-50%);right:0;width:43%;color:white;background:#211e36;border:5px solid #fffaf5;border-radius:20px;box-shadow:0 14px 40px #26154735;overflow:hidden}
+.slides,.preview,figure{aspect-ratio:16/9;overflow:hidden;position:relative;display:block;width:100%;padding:0;background:#12161f}
+.preview img,figure img{width:100%;display:block}
+.titleArt{position:absolute;inset:0;mix-blend-mode:screen}
+.preview{cursor:zoom-in}
+.preview:after{content:"⤢";position:absolute;bottom:10px;right:10px;background:#211e36d9;color:white;font-size:20px;line-height:32px;width:32px;border-radius:50%}
+.preview:focus-visible{outline:3px solid #9766ff;outline-offset:-4px}
+.slides .preview{position:absolute;inset:0;transition:opacity .42s}
+.slides [inert]{opacity:0;pointer-events:none}
+.controls,dialog div{display:flex;align-items:center;padding:7px 12px;gap:4px}
+.controls strong,dialog strong{margin-right:auto;font-size:15px;line-height:1.25}
+.counter{color:#ccbcff;font:12px Menlo,monospace;margin-right:8px}
+.controls button,dialog button{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;font:26px/1 Arial;flex-shrink:0}
+.controls .play{font-size:14px;background:#ffffff18}
+.controls button:hover,dialog button:hover{background:#ffffff35}
+article{overflow:hidden}
+article .preview{width:calc(100% + 60px);margin:-30px -30px 25px}
+dialog{border:0;padding:0;border-radius:15px;width:min(94vw,1050px);max-height:90dvh;color:white;background:var(--ink)}
+dialog::backdrop{background:#120d25ce}
+dialog div{position:sticky;top:0;background:var(--ink);z-index:1}
+figure{margin:0;aspect-ratio:auto}
+#education{margin-top:52px;scroll-margin-top:24px}
+.schools{background:none;padding:0;gap:24px}
+.schools img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;display:block;margin-bottom:20px}
+.credits{width:min(86%,1160px);margin:18px auto;font-size:13px}
+@media(min-width:901px){.intro p{max-width:min(490px,43vw)}h1{font-size:min(5.8vw,78px)}}
+@media(max-width:1100px){.counter{display:none}}
+@media(max-width:900px){
+.spark{margin-left:0}
+.gallery{width:44%}
+.intro p{max-width:53%}
+h1{font-size:5.9vw}
+.actions a{padding:10px 12px}
+.controls{gap:1px;padding:6px 9px}
+.controls strong{font-size:14px}
+}
+@media(max-width:700px){
+.spark{position:absolute;right:5%;top:10px}
+.wrap{padding:34px 0 72px}
+.gallery{position:relative;top:auto;transform:none;width:100%;margin-top:28px}
+.intro p{max-width:none}
+h1{font-size:11.3vw}
+canvas{height:49%}
+.hero:before{background:linear-gradient(#fff9ef 51%,transparent 76%)}
+article .preview{width:calc(100% + 40px);margin:-20px -20px 22px}
+}
+@media(prefers-reduced-motion:reduce){.slides .preview{transition:none}}
+dialog figure{overflow:auto}
+figure.large img:first-child{width:200%;max-width:none}
+figure.large .titleArt{width:200%}
+body:has(dialog[open]){overflow:hidden}
+.preview img[src$="manga.png"]{transform:translateY(-.8%)}
+@media(min-width:1550px){.gallery{top:46%}}
